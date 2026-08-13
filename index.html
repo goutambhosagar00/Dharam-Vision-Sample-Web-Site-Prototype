@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dharam Vision - Your Vision, Our Printing | High Quality Printing & Xerox, Bhatli</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0b132a',
+                            darkNavy: '#060a17',
+                            blue: '#1d4ed8',
+                            blueHover: '#1e40af',
+                            accentBlue: '#3b82f6',
+                            yellow: '#f59e0b',
+                            yellowHover: '#d97706',
+                            gold: '#fbbf24',
+                            red: '#ef4444',
+                            redDark: '#dc2626',
+                            cardBg: '#131e3a',
+                            grayBg: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'glow': '0 0 25px -5px rgba(29, 78, 216, 0.4)',
+                        'glow-yellow': '0 0 25px -5px rgba(245, 158, 11, 0.4)',
+                        'card': '0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 10px -5px rgba(0, 0, 0, 0.02)',
+                        'card-hover': '0 20px 40px -10px rgba(15, 23, 42, 0.12)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities & Animations */
+        .glass-panel {
+            background: rgba(11, 19, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+        }
+        @keyframes laserPulse {
+            0%, 100% { opacity: 0.2; transform: translateY(0); }
+            50% { opacity: 0.9; transform: translateY(120px); }
+        }
+        .animate-laser {
+            animation: laserPulse 3s infinite ease-in-out;
+        }
+        .hero-pattern {
+            background-color: #0b132a;
+            background-image: radial-gradient(#1d4ed8 0.75px, transparent 0.75px), radial-gradient(#1d4ed8 0.75px, #0b132a 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            opacity: 0.95;
+        }
+        /* Mobile Frame Simulator CSS */
+        .preview-mobile-wrapper {
+            max-width: 410px !important;
+            margin: 0 auto;
+            border: 12px solid #111827;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+        }
+        .preview-mobile-notch {
+            width: 130px;
+            height: 22px;
+            background: #111827;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
+
+    <!-- TOP TOOLBAR: Device View Switcher & Quick Contact bar for Reviewers -->
+    <div id="demoControls" class="bg-slate-900 text-slate-300 py-2 px-4 text-xs font-medium border-b border-slate-800 sticky top-0 z-[100] flex flex-wrap justify-between items-center gap-2">
+        <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 bg-brand-blue/20 text-blue-400 px-2.5 py-0.5 rounded-full border border-blue-500/30 font-semibold">
+                <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+                Dharam Vision UI Concept
+            </span>
+            <span class="hidden md:inline text-slate-400">Location: Udepali Chowk, Bhatli</span>
+        </div>
+        
+        <!-- Viewport Switcher Controls -->
+        <!-- <div class="flex items-center gap-2">
+            <span class="text-slate-400 hidden sm:inline">Preview Mode:</span>
+            <button id="btnDesktopView" onclick="toggleViewportMode('desktop')" class="px-2.5 py-1 rounded bg-brand-blue text-white font-semibold flex items-center gap-1 transition">
+                <i class="fa-solid fa-desktop text-xs"></i> Desktop
+            </button>
+            <button id="btnMobileView" onclick="toggleViewportMode('mobile')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-1 transition border border-slate-700">
+                <i class="fa-solid fa-mobile-screen-button text-xs"></i> Mobile View Frame
+            </button>
+        </div> -->
+
+        <div class="flex items-center gap-4">
+            <a href="tel:7377160409" class="hover:text-amber-400 transition flex items-center gap-1">
+                <i class="fa-solid fa-phone text-amber-400"></i> 7377160409
+            </a>
+            <a href="https://wa.me/917377160409" target="_blank" class="hover:text-emerald-400 transition flex items-center gap-1">
+                <i class="fa-brands fa-whatsapp text-emerald-400"></i> Chat
+            </a>
+        </div>
+    </div>
+
+    <!-- MAIN APP WRAPPER (Target for frame toggling if requested) -->
+    <div id="appContainer" class="w-full bg-slate-50 transition-all duration-300">
+        
+        <!-- Mobile View Notch Placeholder (Hidden by default, shown in Mobile Frame Mode) -->
+        <div id="mobileNotch" class="preview-mobile-notch hidden"></div>
+
+        <!-- HEADER / NAVBAR -->
+        <header class="bg-brand-navy text-white sticky top-0 z-50 shadow-lg border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    
+                    <!-- BRAND LOGO -->
+                    <a href="#home" class="flex items-center gap-3 group">
+                        <!-- Custom Brand Icon inspired by Printing Press & CMYK Dots -->
+                        <div class="relative w-11 h-11 bg-gradient-to-tr from-brand-blue via-blue-600 to-indigo-700 rounded-xl flex items-center justify-center text-white font-bold shadow-glow group-hover:scale-105 transition-transform duration-200 border border-white/20">
+                            <span class="font-heading text-xl tracking-tighter">DV</span>
+                            <!-- CMYK Dot Accents -->
+                            <div class="absolute -top-1 -right-1 flex gap-0.5">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                                <span class="w-2 h-2 rounded-full bg-pink-500"></span>
+                                <span class="w-2 h-2 rounded-full bg-brand-yellow"></span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-heading font-extrabold text-2xl tracking-tight text-white group-hover:text-amber-300 transition-colors">
+                                    DHARAM <span class="text-brand-yellow">VISION</span>
+                                </span>
+                            </div>
+                            <p class="text-[10px] text-blue-200 tracking-wider uppercase font-semibold">Your Vision, Our Printing</p>
+                        </div>
+                    </a>
+
+                    <!-- DESKTOP NAVIGATION -->
+                    <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2 font-medium text-slate-200 text-sm">
+                        <a href="#home" class="px-3 py-2 rounded-lg hover:text-brand-yellow hover:bg-white/5 transition">Home</a>
+                        <a href="#services" class="px-3 py-2 rounded-lg hover:text-brand-yellow hover:bg-white/5 transition">Services</a>
+                        <a href="#calculator" class="px-3 py-2 rounded-lg hover:text-brand-yellow hover:bg-white/5 transition flex items-center gap-1.5">
+                            <span>Instant Quote</span>
+                            <span class="bg-brand-red text-[10px] font-bold px-1.5 py-0.2 rounded text-white uppercase tracking-wider">Fast</span>
+                        </a>
+                        <a href="#categories" class="px-3 py-2 rounded-lg hover:text-brand-yellow hover:bg-white/5 transition">Products</a>
+                        <a href="#gallery" class="px-3 py-2 rounded-lg hover:text-brand-yellow hover:bg-white/5 transition">Gallery</a>
+                        <a href="#whyus" class="px-3 py-2 rounded-lg hover:text-brand-yellow hover:bg-white/5 transition">Why Us</a>
+                        <a href="#contact" class="px-3 py-2 rounded-lg hover:text-brand-yellow hover:bg-white/5 transition">Contact</a>
+                    </nav>
+
+                    <!-- DESKTOP ACTION BUTTONS -->
+                    <div class="hidden md:flex items-center gap-3">
+                        <a href="tel:7377160409" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition border border-white/15 flex items-center gap-2">
+                            <i class="fa-solid fa-phone text-brand-yellow"></i>
+                            <span>Call Now</span>
+                        </a>
+                        <a href="https://wa.me/917377160409?text=Hello%20Dharam%20Vision,%20I%20have%20a%20printing%20requirement." target="_blank" class="px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white text-sm font-bold shadow-md hover:shadow-lg transition flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Us</span>
+                        </a>
+                    </div>
+
+                    <!-- MOBILE HAMBURGER BUTTON -->
+                    <div class="flex items-center lg:hidden gap-2">
+                        <a href="https://wa.me/917377160409" target="_blank" class="p-2 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-lg">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" type="button" class="p-2 rounded-lg bg-white/10 text-slate-200 hover:text-white hover:bg-white/20 focus:outline-none" aria-label="Toggle Navigation">
+                            <i class="fa-solid fa-bars text-xl" id="menuIcon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MOBILE MENU DRAWER -->
+            <div id="mobileMenu" class="hidden lg:hidden bg-brand-navy/95 border-b border-white/10 px-4 pt-3 pb-6 space-y-3 transition-all duration-300">
+                <div class="flex flex-col space-y-1 text-base font-medium">
+                    <a href="#home" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-lg text-white hover:bg-white/10 flex items-center justify-between">
+                        <span><i class="fa-solid fa-house w-6 text-brand-yellow"></i> Home</span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-50"></i>
+                    </a>
+                    <a href="#services" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-lg text-white hover:bg-white/10 flex items-center justify-between">
+                        <span><i class="fa-solid fa-print w-6 text-brand-yellow"></i> Services</span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-50"></i>
+                    </a>
+                    <a href="#calculator" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-lg text-white hover:bg-white/10 flex items-center justify-between">
+                        <span><i class="fa-solid fa-calculator w-6 text-brand-yellow"></i> Get Instant Estimate</span>
+                        <span class="bg-brand-red text-xs px-2 py-0.5 rounded font-bold">New</span>
+                    </a>
+                    <a href="#categories" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-lg text-white hover:bg-white/10 flex items-center justify-between">
+                        <span><i class="fa-solid fa-shapes w-6 text-brand-yellow"></i> Products</span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-50"></i>
+                    </a>
+                    <a href="#gallery" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-lg text-white hover:bg-white/10 flex items-center justify-between">
+                        <span><i class="fa-solid fa-images w-6 text-brand-yellow"></i> Photo Gallery</span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-50"></i>
+                    </a>
+                    <a href="#whyus" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-lg text-white hover:bg-white/10 flex items-center justify-between">
+                        <span><i class="fa-solid fa-award w-6 text-brand-yellow"></i> Why Choose Us</span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-50"></i>
+                    </a>
+                    <a href="#contact" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-lg text-white hover:bg-white/10 flex items-center justify-between">
+                        <span><i class="fa-solid fa-location-dot w-6 text-brand-yellow"></i> Contact & Location</span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-50"></i>
+                    </a>
+                </div>
+                
+                <div class="pt-3 border-t border-white/10 grid grid-cols-2 gap-2">
+                    <a href="tel:7377160409" class="w-full py-2.5 rounded-lg bg-white/10 text-center font-semibold text-white flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid fa-phone text-brand-yellow"></i> Call 7377160409
+                    </a>
+                    <a href="https://wa.me/917377160409" target="_blank" class="w-full py-2.5 rounded-lg bg-emerald-600 text-center font-semibold text-white flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section id="home" class="relative hero-pattern text-white overflow-hidden pt-8 pb-16 lg:pt-16 lg:pb-24">
+            <!-- Subtle Color Glow Orbs -->
+            <div class="absolute top-1/4 -left-20 w-80 h-80 bg-brand-blue/30 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-10 right-0 w-96 h-96 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- HERO LEFT TEXT CONTENT -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        
+                        <!-- Location & Badge -->
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs sm:text-sm font-semibold tracking-wide">
+                            <i class="fa-solid fa-location-dot text-brand-red"></i>
+                            <span>Udepali Chowk, Bhatli, Bargarh</span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 hidden sm:inline"></span>
+                            <span class="text-white opacity-80 hidden sm:inline">Trusted Local Printing Hub</span>
+                        </div>
+
+                        <!-- Main Headline -->
+                        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                            Your Vision, <br class="hidden sm:inline"/>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500">
+                                Our Printing.
+                            </span>
+                        </h1>
+
+                        <!-- Positioning Tagline -->
+                        <p class="text-xl sm:text-2xl font-bold text-blue-200 font-heading">
+                            All Your Printing Needs — <span class="underline decoration-brand-yellow underline-offset-4">One Stop Solution</span>
+                        </p>
+
+                        <!-- Supporting Text -->
+                        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                            High-quality digital printing, color Xerox, photo printing (12×18), wedding & invitation cards, customized posters, business cards, certificates, and premium photo framing — delivered with speed and precision.
+                        </p>
+
+                        <!-- CTA BUTTON GROUP -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+                            <a href="#calculator" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-brand-yellow to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-slate-950 font-extrabold text-base shadow-glow-yellow transition duration-200 flex items-center justify-center gap-2 group">
+                                <span>Get a Fast Quote</span>
+                                <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                            <a href="https://wa.me/917377160409?text=Hi%20Dharam%20Vision,%20I%20would%20like%20to%20inquire%20about%20your%20printing%20services." target="_blank" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base shadow-md transition duration-200 flex items-center justify-center gap-2.5">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>WhatsApp Us Direct</span>
+                            </a>
+                        </div>
+
+                        <!-- QUICK TRUST STATS / BULLETS -->
+                        <div class="pt-6 border-t border-white/10 grid grid-cols-3 gap-2 sm:gap-4 text-center lg:text-left">
+                            <div>
+                                <div class="font-heading font-extrabold text-2xl text-amber-300">100%</div>
+                                <div class="text-xs text-slate-400">Color Accuracy</div>
+                            </div>
+                            <div>
+                                <div class="font-heading font-extrabold text-2xl text-white">Same Day</div>
+                                <div class="text-xs text-slate-400">Xerox & Express Print</div>
+                            </div>
+                            <div>
+                                <div class="font-heading font-extrabold text-2xl text-amber-300">8+</div>
+                                <div class="text-xs text-slate-400">Core Printing Services</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- HERO RIGHT: DIGITAL PRINTING PRESS & XEROX MACHINERY GRAPHIC -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            
+                            <!-- CMYK Glowing Backlight -->
+                            <div class="absolute -inset-2 bg-gradient-to-r from-cyan-500 via-magenta-500 to-yellow-500 rounded-3xl opacity-30 blur-xl"></div>
+                            
+                            <!-- Main Visual Showcase Container -->
+                            <div class="relative bg-slate-900 border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl">
+                                
+                                <!-- Top Bar of Machine Card -->
+                                <div class="bg-slate-800/90 px-4 py-3 border-b border-slate-700 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                        <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                        <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                                        <span class="text-xs text-slate-400 font-mono ml-2">Dharam Vision Production Rig</span>
+                                    </div>
+                                    <span class="text-[11px] font-bold text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-800/50 flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> READY TO PRINT
+                                    </span>
+                                </div>
+
+                                <!-- VECTOR GRAPHIC: HIGH-END DIGITAL PRINTING ENGINE / XEROX MACHINE -->
+                                <div class="p-6 relative bg-gradient-to-b from-slate-900 to-slate-950 flex flex-col items-center justify-center min-h-[320px]">
+                                    
+                                    <!-- Animated Laser Scanner Bar -->
+                                    <div class="absolute top-4 left-6 right-6 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_15px_#22d3ee] animate-laser z-20"></div>
+
+                                    <!-- Printing Machinery Graphic (Custom SVG Engine) -->
+                                    <svg class="w-full max-w-[340px] h-auto drop-shadow-2xl" viewBox="0 0 400 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <!-- Machine Base -->
+                                        <rect x="40" y="160" width="320" height="90" rx="12" fill="#1e293b" stroke="#334155" stroke-width="3"/>
+                                        <!-- Front Feeder Doors & Panel -->
+                                        <rect x="60" y="180" width="130" height="60" rx="6" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+                                        <rect x="210" y="180" width="130" height="60" rx="6" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+                                        <!-- Paper Output Tray -->
+                                        <path d="M120 160 L280 160 L260 120 L140 120 Z" fill="#334155" stroke="#64748b" stroke-width="2"/>
+                                        <!-- Emerging High Quality Printed Photo Sheet (12x18) -->
+                                        <g class="transition-transform duration-500 hover:-translate-y-2">
+                                            <rect x="145" y="65" width="110" height="85" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+                                            <!-- Sample Printed Design inside machine -->
+                                            <rect x="150" y="70" width="100" height="40" rx="2" fill="#2563eb"/>
+                                            <circle cx="170" cy="90" r="12" fill="#f59e0b"/>
+                                            <rect x="150" y="115" width="60" height="6" rx="1" fill="#0f172a"/>
+                                            <rect x="150" y="125" width="90" height="4" rx="1" fill="#64748b"/>
+                                            <rect x="150" y="133" width="75" height="4" rx="1" fill="#64748b"/>
+                                        </g>
+                                        <!-- Machine Top Scanner Bed -->
+                                        <rect x="70" y="40" width="260" height="30" rx="6" fill="#334155" stroke="#475569" stroke-width="2"/>
+                                        <!-- Touch Screen Control Panel -->
+                                        <rect x="290" y="25" width="55" height="45" rx="4" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+                                        <rect x="295" y="30" width="45" height="25" rx="2" fill="#0f172a"/>
+                                        <!-- Screen Status lines -->
+                                        <rect x="298" y="34" width="20" height="3" fill="#22c55e"/>
+                                        <rect x="298" y="40" width="35" height="2" fill="#38bdf8"/>
+                                        <rect x="298" y="45" width="28" height="2" fill="#94a3b8"/>
+                                        <!-- Action Buttons on Machine -->
+                                        <circle cx="330" cy="60" r="3" fill="#ef4444"/>
+                                        <circle cx="320" cy="60" r="3" fill="#f59e0b"/>
+                                        <!-- Paper Stack Indicator -->
+                                        <rect x="80" y="195" width="90" height="6" rx="2" fill="#38bdf8"/>
+                                        <rect x="80" y="205" width="90" height="6" rx="2" fill="#f59e0b"/>
+                                        <rect x="80" y="215" width="90" height="6" rx="2" fill="#ec4899"/>
+                                    </svg>
+
+                                    <!-- Equipment Specs Overlay Badges -->
+                                    <div class="mt-4 grid grid-cols-3 gap-2 w-full text-center text-[11px] font-semibold">
+                                        <div class="bg-slate-800/80 py-1.5 px-2 rounded text-cyan-300 border border-slate-700">
+                                            <i class="fa-solid fa-bolt text-amber-400"></i> High Speed
+                                        </div>
+                                        <div class="bg-slate-800/80 py-1.5 px-2 rounded text-pink-300 border border-slate-700">
+                                            <i class="fa-solid fa-palette text-pink-400"></i> CMYK Sharp
+                                        </div>
+                                        <div class="bg-slate-800/80 py-1.5 px-2 rounded text-amber-300 border border-slate-700">
+                                            <i class="fa-solid fa-layer-group text-amber-400"></i> Heavy GSM
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <!-- Floating Corner Tag -->
+                                <div class="bg-gradient-to-r from-brand-blue to-indigo-700 p-3 text-center border-t border-slate-700">
+                                    <p class="text-xs font-bold text-white uppercase tracking-wider">
+                                        <i class="fa-solid fa-shield-halved text-amber-300 mr-1"></i> Original Quality Guaranteed at Udepali Chowk
+                                    </p>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TRUST & QUICK SERVICE STRIP -->
+        <section class="bg-slate-900 border-y border-slate-800 py-6 text-white relative z-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-slate-800">
+                    
+                    <div class="pt-2 md:pt-0 flex flex-col items-center justify-center p-2">
+                        <div class="w-10 h-10 rounded-full bg-brand-blue/20 text-brand-yellow flex items-center justify-center text-lg mb-2 border border-brand-blue/40">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-sm text-white">High Quality Printing</h4>
+                        <p class="text-xs text-slate-400 mt-0.5">Vibrant colors & crisp details</p>
+                    </div>
+
+                    <div class="pt-2 md:pt-0 flex flex-col items-center justify-center p-2">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg mb-2 border border-emerald-500/40">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-sm text-white">Fast Turnaround</h4>
+                        <p class="text-xs text-slate-400 mt-0.5">Quick Xerox & urgent printing</p>
+                    </div>
+
+                    <div class="pt-2 md:pt-0 flex flex-col items-center justify-center p-2">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg mb-2 border border-amber-500/40">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-sm text-white">Affordable Pricing</h4>
+                        <p class="text-xs text-slate-400 mt-0.5">Best rates in Bhatli & Bargarh</p>
+                    </div>
+
+                    <div class="pt-2 md:pt-0 flex flex-col items-center justify-center p-2">
+                        <div class="w-10 h-10 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center text-lg mb-2 border border-red-500/40">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-sm text-white">Local & Trusted</h4>
+                        <p class="text-xs text-slate-400 mt-0.5">Conveniently at Udepali Chowk</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services" class="py-16 lg:py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Title Header -->
+                <div class="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+                    <span class="text-xs uppercase font-extrabold text-brand-blue tracking-widest bg-blue-100 px-3 py-1 rounded-full border border-blue-200">
+                        Our Core Offerings
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">
+                        Our Printing Services
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg mt-2">
+                        From urgent document Xerox to premium customized wedding cards and framing, we deliver flawless results for every job.
+                    </p>
+                </div>
+
+                <!-- 8 SERVICES GRID (4 columns desktop, 2 columns tablet, 1/2 mobile) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- SERVICE 1: 12x18 Photo -->
+                    <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-card-hover border border-slate-200/80 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-blue-50 text-brand-blue group-hover:bg-brand-blue group-hover:text-white transition-colors duration-300 flex items-center justify-center text-2xl mb-4 shadow-sm">
+                                <i class="fa-solid fa-expand"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-amber-600 uppercase tracking-wider bg-amber-50 px-2 py-0.5 rounded">Popular</span>
+                            <h3 class="font-heading font-bold text-xl text-slate-900 mt-2 group-hover:text-brand-blue transition-colors">12×18 Size Photo</h3>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                High-resolution enlarged photo prints with stunning clarity and rich color saturation on premium glossy/matte paper.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500 font-medium">Glossy & Matte</span>
+                            <a href="https://wa.me/917377160409?text=Inquiry%20regarding%2012x18%20Size%20Photo%20Printing" target="_blank" class="text-xs font-bold text-brand-blue hover:text-brand-yellow flex items-center gap-1">
+                                Enquire Now <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- SERVICE 2: Invitation Cards -->
+                    <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-card-hover border border-slate-200/80 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-white transition-colors duration-300 flex items-center justify-center text-2xl mb-4 shadow-sm">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-pink-600 uppercase tracking-wider bg-pink-50 px-2 py-0.5 rounded">Events & Weddings</span>
+                            <h3 class="font-heading font-bold text-xl text-slate-900 mt-2 group-hover:text-brand-blue transition-colors">Invitation Cards</h3>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Elegant wedding cards, birthday invitations, thread ceremony, and function cards with custom design and foil accents.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500 font-medium">Custom Design</span>
+                            <a href="https://wa.me/917377160409?text=Inquiry%20regarding%20Invitation%20Cards" target="_blank" class="text-xs font-bold text-brand-blue hover:text-brand-yellow flex items-center gap-1">
+                                Enquire Now <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- SERVICE 3: Poster Printing -->
+                    <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-card-hover border border-slate-200/80 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300 flex items-center justify-center text-2xl mb-4 shadow-sm">
+                                <i class="fa-solid fa-scroll"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-purple-600 uppercase tracking-wider bg-purple-50 px-2 py-0.5 rounded">Promotional</span>
+                            <h3 class="font-heading font-bold text-xl text-slate-900 mt-2 group-hover:text-brand-blue transition-colors">Poster Printing</h3>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Vibrant promotional posters, festival banners, business advertisements, and event publicity prints in multiple sizes.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500 font-medium">Bulk Discounts</span>
+                            <a href="https://wa.me/917377160409?text=Inquiry%20regarding%20Poster%20Printing" target="_blank" class="text-xs font-bold text-brand-blue hover:text-brand-yellow flex items-center gap-1">
+                                Enquire Now <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- SERVICE 4: Visiting Cards -->
+                    <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-card-hover border border-slate-200/80 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300 flex items-center justify-center text-2xl mb-4 shadow-sm">
+                                <i class="fa-solid fa-address-card"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider bg-emerald-50 px-2 py-0.5 rounded">Business Essential</span>
+                            <h3 class="font-heading font-bold text-xl text-slate-900 mt-2 group-hover:text-brand-blue transition-colors">Visiting Cards</h3>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Professional business cards with matte finish, glossy lamination, textured board, and velvet smooth touch.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500 font-medium">Single/Double Side</span>
+                            <a href="https://wa.me/917377160409?text=Inquiry%20regarding%20Visiting%20Cards" target="_blank" class="text-xs font-bold text-brand-blue hover:text-brand-yellow flex items-center gap-1">
+                                Enquire Now <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- SERVICE 5: Photo Framing -->
+                    <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-card-hover border border-slate-200/80 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-red-50 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors duration-300 flex items-center justify-center text-2xl mb-4 shadow-sm">
+                                <i class="fa-solid fa-vector-square"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-red-600 uppercase tracking-wider bg-red-50 px-2 py-0.5 rounded">Premium Frame</span>
+                            <h3 class="font-heading font-bold text-xl text-slate-900 mt-2 group-hover:text-brand-blue transition-colors">Photo Framing</h3>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Customized wooden, synthetic, metallic, and glass photo framing for family portraits, religious photos, and artwork.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500 font-medium">Various Frame Mouldings</span>
+                            <a href="https://wa.me/917377160409?text=Inquiry%20regarding%20Photo%20Framing" target="_blank" class="text-xs font-bold text-brand-blue hover:text-brand-yellow flex items-center gap-1">
+                                Enquire Now <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- SERVICE 6: Certificate Printing -->
+                    <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-card-hover border border-slate-200/80 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-cyan-50 text-cyan-600 group-hover:bg-cyan-600 group-hover:text-white transition-colors duration-300 flex items-center justify-center text-2xl mb-4 shadow-sm">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-cyan-600 uppercase tracking-wider bg-cyan-50 px-2 py-0.5 rounded">Institutional</span>
+                            <h3 class="font-heading font-bold text-xl text-slate-900 mt-2 group-hover:text-brand-blue transition-colors">Certificate Printing</h3>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                Official academic certificates, achievement awards, workshop certificates printed on heavy cardstock with crisp text.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500 font-medium">250-350 GSM Paper</span>
+                            <a href="https://wa.me/917377160409?text=Inquiry%20regarding%20Certificate%20Printing" target="_blank" class="text-xs font-bold text-brand-blue hover:text-brand-yellow flex items-center gap-1">
+                                Enquire Now <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- SERVICE 7: Color Xerox -->
+                    <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-card-hover border border-slate-200/80 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-orange-50 text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-colors duration-300 flex items-center justify-center text-2xl mb-4 shadow-sm">
+                                <i class="fa-solid fa-copy"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-orange-600 uppercase tracking-wider bg-orange-50 px-2 py-0.5 rounded">High Speed</span>
+                            <h3 class="font-heading font-bold text-xl text-slate-900 mt-2 group-hover:text-brand-blue transition-colors">Color Xerox</h3>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                High-speed precision color photocopying for ID cards, legal documents, project reports, and official papers.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500 font-medium">A4, Legal, A3</span>
+                            <a href="https://wa.me/917377160409?text=Inquiry%20regarding%20Color%20Xerox" target="_blank" class="text-xs font-bold text-brand-blue hover:text-brand-yellow flex items-center gap-1">
+                                Enquire Now <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- SERVICE 8: High Quality Color Printing -->
+                    <div class="bg-white rounded-2xl p-6 shadow-card hover:shadow-card-hover border border-slate-200/80 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300 flex items-center justify-center text-2xl mb-4 shadow-sm">
+                                <i class="fa-solid fa-print"></i>
+                            </div>
+                            <span class="text-[11px] font-bold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-2 py-0.5 rounded">All-Rounder</span>
+                            <h3 class="font-heading font-bold text-xl text-slate-900 mt-2 group-hover:text-brand-blue transition-colors">HQ Color Printing</h3>
+                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                All-purpose digital color prints for flyers, brochures, school assignments, and custom graphics on demand.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs text-slate-500 font-medium">Instant Output</span>
+                            <a href="https://wa.me/917377160409?text=Inquiry%20regarding%20High%20Quality%20Color%20Printing" target="_blank" class="text-xs font-bold text-brand-blue hover:text-brand-yellow flex items-center gap-1">
+                                Enquire Now <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INSTANT QUOTE / PRICE CALCULATOR SECTION -->
+        <section id="calculator" class="py-16 bg-slate-900 text-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="text-xs uppercase font-extrabold text-amber-400 tracking-widest bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
+                            Instant Requirement Estimator
+                        </span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight">
+                            Need a Quick Quote? <br/>
+                            <span class="text-brand-yellow">Calculate & Send directly.</span>
+                        </h2>
+                        <p class="text-slate-300 text-base leading-relaxed">
+                            Select your desired service, paper finish, and quantity to calculate an estimated price range. Send your exact order details straight to our WhatsApp for immediate processing!
+                        </p>
+
+                        <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-3">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">Direct File Submission</h4>
+                                    <p class="text-xs text-slate-400">Attach PDFs, Photos or CDR files directly in WhatsApp after calculating.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-brand-blue/20 text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-shield"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">Local Pickup at Bhatli</h4>
+                                    <p class="text-xs text-slate-400">Collect finished prints from Udepali Chowk with zero delay.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CALCULATOR FORM CARD -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-slate-800 p-6 sm:p-8 rounded-2xl border border-slate-700 shadow-2xl space-y-5">
+                            
+                            <h3 class="font-heading text-xl font-bold text-white border-b border-slate-700 pb-3 flex items-center justify-between">
+                                <span><i class="fa-solid fa-sliders text-amber-400 mr-2"></i> Print Estimator</span>
+                                <span class="text-xs text-slate-400 font-normal">Dharam Vision Official</span>
+                            </h3>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Service Select -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Select Service</label>
+                                    <select id="calcService" onchange="calculateEstimate()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-blue">
+                                        <option value="12x18">12×18 Size Photo Print</option>
+                                        <option value="invitation">Invitation / Wedding Cards</option>
+                                        <option value="poster">Poster Printing</option>
+                                        <option value="visiting">Visiting Cards (100 Cards)</option>
+                                        <option value="frame">Photo Framing</option>
+                                        <option value="certificate">Certificate Printing</option>
+                                        <option value="xerox">Color Xerox (Per Page)</option>
+                                    </select>
+                                </div>
+
+                                <!-- Paper/Finish Select -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Paper / Finish Type</label>
+                                    <select id="calcPaper" onchange="calculateEstimate()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-blue">
+                                        <option value="glossy">Premium Glossy finish</option>
+                                        <option value="matte">Velvet Matte finish</option>
+                                        <option value="cardstock">Heavy GSM Cardstock</option>
+                                        <option value="standard">Standard Document Paper</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Quantity Input -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">Quantity / Units</label>
+                                    <span id="qtyDisplay" class="text-xs font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded">10 Units</span>
+                                </div>
+                                <input type="range" id="calcQty" min="1" max="500" value="10" oninput="calculateEstimate()" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand-yellow">
+                                <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                    <span>1 unit</span>
+                                    <span>100 units</span>
+                                    <span>500+ units</span>
+                                </div>
+                            </div>
+
+                            <!-- ESTIMATED RESULT BANNER -->
+                            <div class="bg-gradient-to-r from-slate-900 to-brand-navy p-4 rounded-xl border border-brand-blue/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                                <div>
+                                    <span class="text-xs text-slate-400 uppercase tracking-wider">Estimated Price Range</span>
+                                    <div id="priceResult" class="text-2xl sm:text-3xl font-heading font-extrabold text-amber-400">
+                                        ₹150 - ₹200 <span class="text-xs font-normal text-slate-400">(Approx)</span>
+                                    </div>
+                                </div>
+                                <button onclick="sendCalculatedWhatsApp()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                    <span>Order via WhatsApp</span>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FEATURED PRINTING / QUALITY SHOWCASE (SPLIT LAYOUT) -->
+        <section class="py-16 lg:py-24 bg-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- LEFT VISUAL FEATURE SHOWCASE -->
+                    <div class="lg:col-span-6 relative">
+                        <div class="relative rounded-3xl overflow-hidden shadow-card border border-slate-200 bg-slate-900 p-8 text-white">
+                            <!-- Background Accent -->
+                            <div class="absolute -right-10 -top-10 w-60 h-60 bg-brand-blue/30 rounded-full blur-2xl"></div>
+                            
+                            <span class="text-xs uppercase font-extrabold text-amber-400 tracking-widest bg-white/10 px-3 py-1 rounded-full border border-white/10">
+                                Superior Technology
+                            </span>
+
+                            <h3 class="font-heading text-2xl sm:text-3xl font-extrabold mt-4 text-white">
+                                Advanced Xerox Digital Color Machinery
+                            </h3>
+                            <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+                                Our shop at Udepali Chowk is equipped with high-performance production digital printers ensuring flawless registration, rich dark blacks, and true-to-life CMYK tone reproducing.
+                            </p>
+
+                            <!-- FEATURED HIGHLIGHTS LIST -->
+                            <div class="mt-6 space-y-3">
+                                <div class="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/10">
+                                    <div class="w-9 h-9 rounded-lg bg-brand-blue text-white flex items-center justify-center font-bold text-sm shrink-0">
+                                        2400
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-white">2400 x 2400 DPI Resolution</h4>
+                                        <p class="text-xs text-slate-400">Micro-fine toner particles for razor sharp text</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/10">
+                                    <div class="w-9 h-9 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-bold text-sm shrink-0">
+                                        350
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-white">Up to 350 GSM Cardstock Handling</h4>
+                                        <p class="text-xs text-slate-400">Supports heavy boards, metallic papers, and textured stock</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- RIGHT TEXT CONTENT & CHECKMARKS -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <span class="text-xs uppercase font-extrabold text-brand-blue tracking-widest bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+                                Quality Benchmark
+                            </span>
+                            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">
+                                Professional Printing. <br/>
+                                <span class="text-brand-blue">Quality You Can Trust.</span>
+                            </h2>
+                            <p class="text-slate-600 text-base mt-3 leading-relaxed">
+                                Whether you are a business owner needing professional visiting cards, a family preparing wedding invitations, or a student printing certificates, Dharam Vision delivers unmatched finish and local speed.
+                            </p>
+                        </div>
+
+                        <!-- 5 Key Benefits Checkmarks -->
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-1">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-base font-bold text-slate-900">High Quality Output</h4>
+                                    <p class="text-xs text-slate-500">Zero smudged ink, crystal clear typography and rich graphics.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-1">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-base font-bold text-slate-900">Sharp Color Printing</h4>
+                                    <p class="text-xs text-slate-500">Exact color tone reproduction matching your original digital files.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-1">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-base font-bold text-slate-900">Professional Finishing</h4>
+                                    <p class="text-xs text-slate-500">Precision cutting, creasing, glossy/matte lamination, and framing.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-1">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-base font-bold text-slate-900">Multiple Paper Options</h4>
+                                    <p class="text-xs text-slate-500">Choice of glossy, matte, textured card, metallic sheet, and photo paper.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-1">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-base font-bold text-slate-900">Fast Local Service in Bhatli</h4>
+                                    <p class="text-xs text-slate-500">Convenient location at Udepali Chowk for swift pickups and drop-offs.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-bold text-sm shadow-md transition">
+                                <span>Contact Dharam Vision</span>
+                                <i class="fa-solid fa-location-arrow text-brand-yellow"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PRINTING CATEGORIES SECTION -->
+        <section id="categories" class="py-16 bg-slate-100 border-y border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-xs uppercase font-extrabold text-brand-blue tracking-widest bg-blue-100 px-3 py-1 rounded-full border border-blue-200">
+                        Product Spectrum
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">
+                        Explore Printing Categories
+                    </h2>
+                    <p class="text-slate-600 text-base mt-2">
+                        Click on any category to view options or get a direct quote on WhatsApp.
+                    </p>
+                </div>
+
+                <!-- 6 CATEGORIES CARDS WITH CUSTOM VECTOR ARTWORK -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
+                    
+                    <!-- Cat 1 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-card hover:shadow-card-hover border border-slate-200 text-center flex flex-col items-center group transition duration-300 hover:-translate-y-1">
+                        <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-slate-900">Invitation Cards</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Weddings & Functions</p>
+                    </div>
+
+                    <!-- Cat 2 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-card hover:shadow-card-hover border border-slate-200 text-center flex flex-col items-center group transition duration-300 hover:-translate-y-1">
+                        <div class="w-16 h-16 rounded-2xl bg-blue-100 text-brand-blue flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-scroll"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-slate-900">Posters</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Ad & Event Banners</p>
+                    </div>
+
+                    <!-- Cat 3 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-card hover:shadow-card-hover border border-slate-200 text-center flex flex-col items-center group transition duration-300 hover:-translate-y-1">
+                        <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-address-card"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-slate-900">Visiting Cards</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Matte & Gloss Finish</p>
+                    </div>
+
+                    <!-- Cat 4 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-card hover:shadow-card-hover border border-slate-200 text-center flex flex-col items-center group transition duration-300 hover:-translate-y-1">
+                        <div class="w-16 h-16 rounded-2xl bg-cyan-100 text-cyan-600 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-slate-900">Certificates</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Academic & Awards</p>
+                    </div>
+
+                    <!-- Cat 5 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-card hover:shadow-card-hover border border-slate-200 text-center flex flex-col items-center group transition duration-300 hover:-translate-y-1">
+                        <div class="w-16 h-16 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-slate-900">Photo Printing</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">12×18 & Standard</p>
+                    </div>
+
+                    <!-- Cat 6 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-card hover:shadow-card-hover border border-slate-200 text-center flex flex-col items-center group transition duration-300 hover:-translate-y-1">
+                        <div class="w-16 h-16 rounded-2xl bg-red-100 text-brand-red flex items-center justify-center text-3xl mb-3 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-vector-square"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base text-slate-900">Photo Framing</h3>
+                        <p class="text-[11px] text-slate-500 mt-1">Glass & Wood Frame</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US SECTION -->
+        <section id="whyus" class="py-16 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+                    <span class="text-xs uppercase font-extrabold text-brand-blue tracking-widest bg-blue-100 px-3 py-1 rounded-full border border-blue-200">
+                        Our Commitment
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">
+                        Why Choose Dharam Vision?
+                    </h2>
+                    <p class="text-slate-600 text-base mt-2">
+                        Combining modern digital print tech with personalized local service at Udepali Chowk, Bhatli.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Card 1 -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-brand-blue transition duration-300 relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-xl bg-brand-blue text-white flex items-center justify-center text-xl font-bold mb-4 shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900">High Quality</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                            Professional printing equipment ensuring super sharp text, vibrant color density, and flawless paper finishing.
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-brand-yellow transition duration-300 relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-xl font-bold mb-4 shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-tag"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900">Affordable Rates</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                            Highly competitive pricing for both individual retail customers and bulk commercial print orders.
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-emerald-500 transition duration-300 relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl font-bold mb-4 shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-cubes"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900">One Stop Solution</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                            From basic document Xerox to complex wedding card printing & photo frames — everything under a single roof.
+                        </p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 hover:border-brand-red transition duration-300 relative overflow-hidden group">
+                        <div class="w-12 h-12 rounded-xl bg-brand-red text-white flex items-center justify-center text-xl font-bold mb-4 shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900">Local & Reliable</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                            Conveniently located at Udepali Chowk, Bhatli, serving local businesses and residents with dedicated care.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- GALLERY SECTION WITH TABS -->
+        <section id="gallery" class="py-16 lg:py-24 bg-slate-900 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <span class="text-xs uppercase font-extrabold text-amber-400 tracking-widest bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
+                        Print Showcase
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold mt-3 tracking-tight">
+                        Our Work Gallery
+                    </h2>
+                    <p class="text-slate-400 text-base mt-2">
+                        Explore real samples of finished prints, invitation cards, frames, and banners created at Dharam Vision.
+                    </p>
+                </div>
+
+                <!-- GALLERY FILTER TABS -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-10" id="galleryTabs">
+                    <button onclick="filterGallery('all')" class="gallery-btn active bg-brand-blue text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">All Work</button>
+                    <button onclick="filterGallery('cards')" class="gallery-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">Invitations</button>
+                    <button onclick="filterGallery('posters')" class="gallery-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">Posters</button>
+                    <button onclick="filterGallery('visiting')" class="gallery-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">Visiting Cards</button>
+                    <button onclick="filterGallery('frames')" class="gallery-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">Frames</button>
+                </div>
+
+                <!-- MASONRY / GRID MOCK SAMPLE CARDS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="galleryGrid">
+                    
+                    <!-- Item 1: Invitation -->
+                    <div class="gallery-item cards bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 shadow-xl group">
+                        <div class="relative h-56 bg-gradient-to-tr from-amber-900 to-red-950 p-6 flex flex-col justify-between overflow-hidden">
+                            <!-- Graphic Mockup Artwork -->
+                            <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#fbbf24_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                            <div class="relative z-10 border-2 border-amber-400/40 p-4 rounded-xl text-center flex flex-col items-center justify-center h-full">
+                                <span class="text-amber-300 font-heading text-xs uppercase tracking-widest">Shubh Vivah</span>
+                                <h4 class="font-serif text-amber-200 text-2xl font-bold my-1">Wedding Invitation</h4>
+                                <p class="text-amber-100/70 text-[10px]">Gold Foil Printing on Velvet Stock</p>
+                            </div>
+                        </div>
+                        <div class="p-4 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Custom Wedding Card</h4>
+                                <p class="text-xs text-slate-400">Embossed Foil Finish</p>
+                            </div>
+                            <span class="text-xs bg-amber-400/10 text-amber-300 px-2.5 py-1 rounded-full border border-amber-400/20">Invitation</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: 12x18 Photo Frame -->
+                    <div class="gallery-item frames bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 shadow-xl group">
+                        <div class="relative h-56 bg-slate-950 p-6 flex items-center justify-center">
+                            <div class="w-48 h-40 border-8 border-amber-800 rounded shadow-2xl bg-gradient-to-tr from-blue-900 to-indigo-800 flex flex-col items-center justify-center p-2 text-center text-white relative">
+                                <i class="fa-solid fa-image text-3xl text-amber-300 mb-1"></i>
+                                <span class="text-xs font-bold">12×18 Enlarged Portrait</span>
+                                <span class="text-[9px] text-slate-300">Synthetic Wooden Frame</span>
+                            </div>
+                        </div>
+                        <div class="p-4 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Premium Photo Frame</h4>
+                                <p class="text-xs text-slate-400">Glossy Finish with Glass</p>
+                            </div>
+                            <span class="text-xs bg-blue-400/10 text-blue-300 px-2.5 py-1 rounded-full border border-blue-400/20">Framing</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: Visiting Card -->
+                    <div class="gallery-item visiting bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 shadow-xl group">
+                        <div class="relative h-56 bg-slate-900 p-6 flex items-center justify-center">
+                            <div class="w-64 h-36 bg-gradient-to-r from-slate-900 to-brand-navy rounded-xl border border-amber-400/40 p-4 shadow-2xl flex flex-col justify-between text-white">
+                                <div class="flex justify-between items-start">
+                                    <span class="font-extrabold text-amber-400 text-sm">DHARAM VISION</span>
+                                    <span class="text-[9px] bg-amber-400/20 text-amber-300 px-1.5 py-0.5 rounded">350 GSM</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-white">Commercial Printing Press</p>
+                                    <p class="text-[10px] text-slate-400">Udepali Chowk, Bhatli</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Business Visiting Cards</h4>
+                                <p class="text-xs text-slate-400">Matte Finish + UV Spot</p>
+                            </div>
+                            <span class="text-xs bg-emerald-400/10 text-emerald-300 px-2.5 py-1 rounded-full border border-emerald-400/20">Visiting Cards</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 4: Poster -->
+                    <div class="gallery-item posters bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 shadow-xl group">
+                        <div class="relative h-56 bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-950 p-6 flex flex-col items-center justify-center text-center">
+                            <span class="bg-red-600 text-white font-bold text-[10px] uppercase px-2 py-0.5 rounded mb-2">Grand Event</span>
+                            <h4 class="font-heading font-extrabold text-2xl text-white tracking-tight">FESTIVAL CELEBRATION</h4>
+                            <p class="text-xs text-amber-300 mt-1">High Gloss Vinyl Poster Print</p>
+                        </div>
+                        <div class="p-4 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Promotional Event Poster</h4>
+                                <p class="text-xs text-slate-400">High Resolution Color</p>
+                            </div>
+                            <span class="text-xs bg-purple-400/10 text-purple-300 px-2.5 py-1 rounded-full border border-purple-400/20">Poster</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 5: Certificate -->
+                    <div class="gallery-item cards bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 shadow-xl group">
+                        <div class="relative h-56 bg-amber-50 p-6 flex items-center justify-center text-slate-900">
+                            <div class="w-60 h-40 border-4 border-double border-amber-700 p-3 bg-white shadow-inner text-center flex flex-col items-center justify-center">
+                                <i class="fa-solid fa-ribbon text-amber-600 text-xl mb-1"></i>
+                                <span class="font-serif font-bold text-xs uppercase tracking-wider text-slate-900">Certificate of Merit</span>
+                                <p class="text-[9px] text-slate-500 mt-1">Heavy Textured Board Print</p>
+                            </div>
+                        </div>
+                        <div class="p-4 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Academic Certificates</h4>
+                                <p class="text-xs text-slate-400">300 GSM Board</p>
+                            </div>
+                            <span class="text-xs bg-cyan-400/10 text-cyan-300 px-2.5 py-1 rounded-full border border-cyan-400/20">Certificate</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 6: Color Xerox Stack -->
+                    <div class="gallery-item all bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 shadow-xl group">
+                        <div class="relative h-56 bg-slate-900 p-6 flex items-center justify-center">
+                            <div class="w-48 h-36 bg-white rounded border border-slate-300 p-4 shadow-xl flex flex-col justify-between text-slate-800 transform -rotate-3">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-6 h-6 rounded bg-brand-blue text-white flex items-center justify-center text-xs font-bold">DV</div>
+                                    <span class="text-[10px] font-bold">Official Document Scan</span>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="h-1.5 bg-slate-200 rounded w-full"></div>
+                                    <div class="h-1.5 bg-slate-200 rounded w-3/4"></div>
+                                    <div class="h-1.5 bg-blue-200 rounded w-1/2"></div>
+                                </div>
+                                <span class="text-[9px] text-emerald-600 font-bold text-right">Clear Color Reproduction</span>
+                            </div>
+                        </div>
+                        <div class="p-4 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Color Xerox & Reports</h4>
+                                <p class="text-xs text-slate-400">High Speed Photocopying</p>
+                            </div>
+                            <span class="text-xs bg-emerald-400/10 text-emerald-300 px-2.5 py-1 rounded-full border border-emerald-400/20">Xerox</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CUSTOMER ENQUIRY FORM SECTION -->
+        <section id="enquiry" class="py-16 lg:py-24 bg-slate-50">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-card border border-slate-200">
+                    
+                    <div class="text-center max-w-xl mx-auto mb-8">
+                        <span class="text-xs uppercase font-extrabold text-brand-blue tracking-widest bg-blue-100 px-3 py-1 rounded-full border border-blue-200">
+                            Get In Touch
+                        </span>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">
+                            Need Something Printed?
+                        </h2>
+                        <p class="text-slate-600 text-sm mt-1">
+                            Send us your exact requirements and our team will guide you with options, samples, and estimated timelines.
+                        </p>
+                    </div>
+
+                    <form id="enquiryForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Your Full Name</label>
+                                <input type="text" required placeholder="e.g. Rajesh Kumar" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 text-sm focus:outline-none focus:border-brand-blue focus:bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Phone / Mobile Number</label>
+                                <input type="tel" required placeholder="e.g. 7377160409" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 text-sm focus:outline-none focus:border-brand-blue focus:bg-white">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Required Service</label>
+                                <select class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 text-sm focus:outline-none focus:border-brand-blue focus:bg-white">
+                                    <option>12×18 Size Photo</option>
+                                    <option>Invitation Cards</option>
+                                    <option>Poster Printing</option>
+                                    <option>Visiting Cards</option>
+                                    <option>Photo Framing</option>
+                                    <option>Certificate Printing</option>
+                                    <option>Color Xerox</option>
+                                    <option>Other Printing Work</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Estimated Quantity</label>
+                                <input type="text" placeholder="e.g. 100 Cards / 5 Frames" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 text-sm focus:outline-none focus:border-brand-blue focus:bg-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Message / Custom Details</label>
+                            <textarea rows="3" placeholder="Describe paper type, design requirements, or special deadlines..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 text-sm focus:outline-none focus:border-brand-blue focus:bg-white"></textarea>
+                        </div>
+
+                        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                            <button type="submit" class="w-full sm:w-1/2 py-3.5 rounded-xl bg-brand-blue hover:bg-blue-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Submit Enquiry</span>
+                            </button>
+                            <a href="https://wa.me/917377160409" target="_blank" class="w-full sm:w-1/2 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Chat via WhatsApp</span>
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- HIGH-IMPACT WHATSAPP CTA BANNER -->
+        <section class="bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-700 text-white py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight">
+                        Have a Printing Requirement Right Now?
+                    </h3>
+                    <p class="text-emerald-100 text-sm sm:text-base mt-1">
+                        Send your design files, artwork PDFs or requirements directly on WhatsApp for instant assistance.
+                    </p>
+                </div>
+                <a href="https://wa.me/917377160409?text=Hello%20Dharam%20Vision,%20I%20have%20a%20printing%20requirement." target="_blank" class="shrink-0 px-8 py-4 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 font-extrabold text-base shadow-xl transition flex items-center gap-3">
+                    <i class="fa-brands fa-whatsapp text-2xl text-emerald-600"></i>
+                    <span>Chat on WhatsApp</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- CONTACT & LOCATION SECTION -->
+        <section id="contact" class="py-16 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+                    <span class="text-xs uppercase font-extrabold text-brand-blue tracking-widest bg-blue-100 px-3 py-1 rounded-full border border-blue-200">
+                        Visit Our Shop
+                    </span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">
+                        Visit Dharam Vision
+                    </h2>
+                    <p class="text-slate-600 text-base mt-2">
+                        Located at the heart of Bhatli at Udepali Chowk. Come visit us or reach out via phone!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    
+                    <!-- CONTACT INFO CARDS -->
+                    <div class="lg:col-span-5 space-y-4 flex flex-col justify-between">
+                        
+                        <!-- Address Card -->
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-red/10 text-brand-red flex items-center justify-center text-xl shrink-0 mt-1">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-lg text-slate-900">Shop Location</h4>
+                                <p class="text-slate-700 text-sm mt-1 font-medium">
+                                    📍 Udepali Chowk, Bhatli, Bargarh
+                                </p>
+                                <p class="text-xs text-slate-500 mt-1">
+                                    Convenient landmark location with parking space available.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Phone Numbers Card -->
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center text-xl shrink-0 mt-1">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-lg text-slate-900">Phone Numbers</h4>
+                                <div class="mt-2 space-y-1">
+                                    <a href="tel:7377160409" class="block text-sm font-extrabold text-slate-800 hover:text-brand-blue transition">
+                                        📞 7377160409
+                                    </a>
+                                    <a href="tel:865832404" class="block text-sm font-extrabold text-slate-800 hover:text-brand-blue transition">
+                                        📞 865832404
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Business Hours Card -->
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center text-xl shrink-0 mt-1">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-lg text-slate-900">Business Hours</h4>
+                                <p class="text-slate-700 text-sm mt-1">
+                                    Monday - Saturday: <span class="font-bold">8:00 AM – 8:30 PM</span>
+                                </p>
+                                <p class="text-slate-700 text-sm">
+                                    Sunday: <span class="font-bold">9:00 AM – 2:00 PM</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Action Buttons -->
+                        <div class="grid grid-cols-2 gap-3 pt-2">
+                            <a href="tel:7377160409" class="py-3 rounded-xl bg-brand-navy hover:bg-slate-800 text-white text-center font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-phone text-brand-yellow"></i> Call Now
+                            </a>
+                            <a href="https://wa.me/917377160409" target="_blank" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-center font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <!-- GOOGLE MAP CONCEPT VISUAL CONTAINER -->
+                    <div class="lg:col-span-7">
+                        <div class="h-full min-h-[350px] rounded-3xl bg-slate-900 border border-slate-200 overflow-hidden relative shadow-lg flex flex-col">
+                            
+                            <!-- Map Overlay Header -->
+                            <div class="bg-slate-800 px-4 py-3 text-white border-b border-slate-700 flex items-center justify-between text-xs">
+                                <span class="font-bold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-map-pin text-brand-red"></i> Dharam Vision Map Location
+                                </span>
+                                <span class="text-slate-400">Bhatli, Bargarh, Odisha</span>
+                            </div>
+
+                            <!-- Styled Interactive Location Mockup -->
+                            <div class="flex-1 bg-slate-800 relative flex items-center justify-center p-6 text-center">
+                                <!-- Grid Map Texture Background -->
+                                <div class="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+                                
+                                <div class="relative z-10 max-w-sm bg-slate-900/90 backdrop-blur-md p-6 rounded-2xl border border-slate-700 shadow-2xl text-white">
+                                    <div class="w-12 h-12 rounded-full bg-brand-red text-white flex items-center justify-center text-xl mx-auto mb-3 shadow-glow">
+                                        <i class="fa-solid fa-store"></i>
+                                    </div>
+                                    <h4 class="font-heading font-extrabold text-xl text-white">Dharam Vision</h4>
+                                    <p class="text-xs text-amber-300 font-medium mt-1">Udepali Chowk, Bhatli, Bargarh</p>
+                                    <p class="text-xs text-slate-400 mt-2">
+                                        High Quality Printing & Xerox Center
+                                    </p>
+                                    
+                                    <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-center gap-3">
+                                        <a href="https://maps.google.com/?q=Bhatli+Bargarh+Odisha" target="_blank" class="px-4 py-2 rounded-lg bg-brand-blue text-white text-xs font-bold hover:bg-blue-600 transition flex items-center gap-1.5">
+                                            <i class="fa-solid fa-diamond-turn-right"></i> Get Directions
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FOOTER (DARK NAVY) -->
+        <footer class="bg-brand-darkNavy text-slate-400 pt-16 pb-12 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-slate-800/80">
+                    
+                    <!-- BRAND COL -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <a href="#home" class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-brand-blue rounded-xl flex items-center justify-center text-white font-bold text-lg">
+                                DV
+                            </div>
+                            <div>
+                                <span class="font-heading font-extrabold text-2xl tracking-tight text-white">
+                                    DHARAM <span class="text-brand-yellow">VISION</span>
+                                </span>
+                            </div>
+                        </a>
+                        <p class="text-xs text-amber-400 font-semibold tracking-wider uppercase">
+                            “Your Vision, Our Printing”
+                        </p>
+                        <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+                            All your printing needs in one stop! Offering top-tier Xerox, photo printing, wedding cards, posters, certificates, and framing services in Bhatli, Bargarh.
+                        </p>
+
+                        <div class="flex items-center gap-3 pt-2">
+                            <a href="https://wa.me/917377160409" target="_blank" class="w-9 h-9 rounded-lg bg-slate-800 text-slate-300 hover:text-emerald-400 hover:bg-slate-700 flex items-center justify-center transition">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </a>
+                            <a href="tel:7377160409" class="w-9 h-9 rounded-lg bg-slate-800 text-slate-300 hover:text-amber-400 hover:bg-slate-700 flex items-center justify-center transition">
+                                <i class="fa-solid fa-phone text-base"></i>
+                            </a>
+                            <a href="#contact" class="w-9 h-9 rounded-lg bg-slate-800 text-slate-300 hover:text-blue-400 hover:bg-slate-700 flex items-center justify-center transition">
+                                <i class="fa-solid fa-location-dot text-base"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- QUICK LINKS -->
+                    <div class="lg:col-span-3 space-y-3">
+                        <h4 class="font-heading font-bold text-white text-base">Quick Links</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#home" class="hover:text-amber-400 transition">Home Page</a></li>
+                            <li><a href="#services" class="hover:text-amber-400 transition">Our Printing Services</a></li>
+                            <li><a href="#calculator" class="hover:text-amber-400 transition">Instant Quote Calculator</a></li>
+                            <li><a href="#gallery" class="hover:text-amber-400 transition">Work Portfolio Gallery</a></li>
+                            <li><a href="#whyus" class="hover:text-amber-400 transition">Why Choose Us</a></li>
+                            <li><a href="#contact" class="hover:text-amber-400 transition">Contact & Map Location</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- SERVICES LIST -->
+                    <div class="lg:col-span-4 space-y-3">
+                        <h4 class="font-heading font-bold text-white text-base">Services Offered</h4>
+                        <ul class="grid grid-cols-2 gap-2 text-xs">
+                            <li class="hover:text-white transition">• 12×18 Photo Print</li>
+                            <li class="hover:text-white transition">• Wedding Cards</li>
+                            <li class="hover:text-white transition">• Poster Printing</li>
+                            <li class="hover:text-white transition">• Visiting Cards</li>
+                            <li class="hover:text-white transition">• Photo Framing</li>
+                            <li class="hover:text-white transition">• Certificates</li>
+                            <li class="hover:text-white transition">• High Speed Xerox</li>
+                            <li class="hover:text-white transition">• Color Printing</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- COPYRIGHT BOTTOM -->
+                <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                    <p>© 2026 Dharam Vision. All Rights Reserved.</p>
+                    <p class="flex items-center gap-1">
+                        <span>Udepali Chowk, Bhatli, Bargarh</span>
+                        <span class="mx-1">•</span>
+                        <span>Ph: 7377160409 / 865832404</span>
+                    </p>
+                </div>
+
+            </div>
+        </footer>
+
+        <!-- FLOATING MOBILE QUICK ACTIONS (Fixed at bottom on Mobile) -->
+        <div class="fixed bottom-4 right-4 sm:right-6 z-50 flex flex-col gap-3">
+            
+            <!-- WhatsApp Floating Widget -->
+            <a href="https://wa.me/917377160409?text=Hello%20Dharam%20Vision,%20I%20have%20a%20printing%20requirement." target="_blank" class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition-transform group relative" aria-label="WhatsApp Us">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span class="absolute right-16 bg-slate-900 text-white text-xs px-2.5 py-1 rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+                    Chat on WhatsApp
+                </span>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        /* Mobile Menu Toggle */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.className = 'fa-solid fa-bars text-xl';
+            } else {
+                icon.className = 'fa-solid fa-xmark text-xl';
+            }
+        }
+
+        /* Viewport Frame Simulator for Prototype Reviewers */
+        function toggleViewportMode(mode) {
+            const app = document.getElementById('appContainer');
+            const notch = document.getElementById('mobileNotch');
+            const btnDesk = document.getElementById('btnDesktopView');
+            const btnMob = document.getElementById('btnMobileView');
+
+            if (mode === 'mobile') {
+                app.classList.add('preview-mobile-wrapper');
+                notch.classList.remove('hidden');
+                btnMob.className = 'px-2.5 py-1 rounded bg-brand-blue text-white font-semibold flex items-center gap-1 transition';
+                btnDesk.className = 'px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-1 transition border border-slate-700';
+            } else {
+                app.classList.remove('preview-mobile-wrapper');
+                notch.classList.add('hidden');
+                btnDesk.className = 'px-2.5 py-1 rounded bg-brand-blue text-white font-semibold flex items-center gap-1 transition';
+                btnMob.className = 'px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-1 transition border border-slate-700';
+            }
+        }
+
+        /* Gallery Filter Logic */
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const btns = document.querySelectorAll('.gallery-btn');
+
+            btns.forEach(btn => {
+                btn.className = 'gallery-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition';
+            });
+            event.target.className = 'gallery-btn active bg-brand-blue text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition';
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        /* Price Estimator Calculator Logic */
+        function calculateEstimate() {
+            const service = document.getElementById('calcService').value;
+            const paper = document.getElementById('calcPaper').value;
+            const qty = parseInt(document.getElementById('calcQty').value);
+            document.getElementById('qtyDisplay').innerText = qty + (qty > 1 ? ' Units' : ' Unit');
+
+            let unitPrice = 15;
+            if (service === '12x18') unitPrice = 80;
+            else if (service === 'invitation') unitPrice = 12;
+            else if (service === 'poster') unitPrice = 35;
+            else if (service === 'visiting') unitPrice = 2; // per card
+            else if (service === 'frame') unitPrice = 250;
+            else if (service === 'certificate') unitPrice = 18;
+            else if (service === 'xerox') unitPrice = 5;
+
+            // Paper multiplier
+            let multiplier = 1;
+            if (paper === 'glossy') multiplier = 1.2;
+            else if (paper === 'matte') multiplier = 1.25;
+            else if (paper === 'cardstock') multiplier = 1.4;
+
+            let total = Math.round(unitPrice * qty * multiplier);
+            let minPrice = Math.round(total * 0.9);
+            let maxPrice = Math.round(total * 1.1);
+
+            document.getElementById('priceResult').innerHTML = `₹${minPrice} - ₹${maxPrice} <span class="text-xs font-normal text-slate-400">(Approx)</span>`;
+        }
+
+        /* Direct calculated WhatsApp order link generator */
+        function sendCalculatedWhatsApp() {
+            const service = document.getElementById('calcService').options[document.getElementById('calcService').selectedIndex].text;
+            const paper = document.getElementById('calcPaper').options[document.getElementById('calcPaper').selectedIndex].text;
+            const qty = document.getElementById('calcQty').value;
+            const price = document.getElementById('priceResult').innerText.replace('(Approx)', '').trim();
+
+            const text = `Hello Dharam Vision! I would like to order:%0A- Service: ${service}%0A- Finish: ${paper}%0A- Quantity: ${qty}%0A- Estimated Range: ${price}`;
+            window.open(`https://wa.me/917377160409?text=${text}`, '_blank');
+        }
+
+        /* Simple Form Handler */
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Thank you! Your printing requirement has been submitted. Dharam Vision will call you shortly on your provided phone number.');
+            document.getElementById('enquiryForm').reset();
+        }
+
+        // Initialize calculator on page load
+        window.onload = function() {
+            calculateEstimate();
+        };
+    </script>
+</body>
+</html>
